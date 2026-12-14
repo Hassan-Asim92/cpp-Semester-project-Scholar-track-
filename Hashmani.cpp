@@ -31,8 +31,24 @@ int attendanceMin=80;// minimum required attendance
 char gradeLetter[5]={'A','B','C','D','F'}; //Stores available letter grades
 float gradePoints[5]={4.0,3.0,2.0,1.0,0.0};// stores the grade point value corresponding tp gradeLetters
 float cutoffs[4]={1.5,0.5,-0.5,-1.5};// fixed grading boundries used by grading logic
-//GLOBAL DATA COMPLETE
+//GLOBAl DATA COMPLETE
 
-
+//function 1
+// function doesnt return a value, it writes information into the file, ofstream tells program to write into file
+// ram to file
+void saveUsers(ofstream &file,string id[],int count){
+    file<<count<<"/n";
+    for(int i=0; i<count; i++){
+        file<<id[i]<<"/n";
+    }
+}
+// function 2
+// retreives the information from file and puts it back into the program array
+// file to ram
+void loadUsers(ifstream &file, string id[],int &count, int limit ){
+    if(!(file>>count)){ count =0; return;}
+    if(count>limit) count=limit;
+    for(int i =0; i<count; i++)file>>id[i];
+}
 
 

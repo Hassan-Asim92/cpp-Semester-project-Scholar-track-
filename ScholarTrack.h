@@ -1,0 +1,59 @@
+//#ifndef SCHOLARTRACK_H
+#define SCHOLARTRACK_H
+
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <cmath>
+
+using  namespace std;
+
+const int MAXS = 50 , MAXI =10 , MAXC = 8;
+const string PASSWORD = "1234";
+
+// Shared global data
+
+extern string studentId[MAXS] , instructorId[MAXI];
+extern int prevCredits[MAXS] , totalStudents , totalInstructors;
+extern float prevCGPA[MAXS];
+
+
+extern string courseCode[MAXC] , courseName[MAXC] , corseTeacher[MAXC];
+extern int courseCredit[MAXC] , lecturesHeld[MAXC] , totalCourses;
+
+
+extern int enrolled[MAXS][MAXC] , marks[MAXS][MAXC] , attended[MAXS][MAXC];
+extern char grade [MAXS][MAXC];
+
+
+extern int attendanceMin;
+extern char gradeLetters[5];
+extern float gradePoints[5];
+extern float cutoffs[4];
+
+
+// Ahmed-Tufail.cpp (input/search ,analytics engine , instructor and login)
+
+int getNumber(int low , int high);
+float getFloat(float low , float high);
+string getWord();
+int findIndex(string list[] , int count , string key , int i);
+
+
+float pointsOf(char letter);
+void getStats(int list[] , int n , float &mean , float &sd);
+void getMinMax(int list[] , int n , int *minVal , int *maxVal);
+char getGrade(int mark , float mean , float sd);
+int rankOf(int s , int c);
+void getCGPAData(int s , float &point , float &credits);
+string riskStatus(int s);
+
+
+void enterMarks(int c);
+void markAttendance(int c);
+void gradeClass(int c);
+void instructorMenu(int c);
+void login(int c);
+void runApp(int c);
+
+//end of Ahmed-Tufail.cpp headerfile

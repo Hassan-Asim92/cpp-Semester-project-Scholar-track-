@@ -136,5 +136,45 @@ void clearCell(int s, int c){
     grade[s][c]='-';
 
 }
+//When admin choses add function
+
+void addStudent(){
+    // checks if there is room for new addition
+    if(totalStudents>=MAXS){
+        cout<<"Student list is full.\n";
+        return;
+    }
+    //Getting the student Id
+    cout<<"Student Id: ";
+    string newId = getWord();
+//Checks for duplicate id
+    if(findIndex(studentId,totalStudents,newId,0)!=-1){
+        cout<<"This Id already exists.\n";
+        return;
+    }
+    // Student Ids enters actuall array
+    studentId[totalStudents]=newId;
+    cout<<"Previous credit(0 if new): ";
+    prevCredits[totalStudents]=getNumber(0,200);
+// admin enters students previouslycompleted credits 
+// it is set to zero if he is a new student
+    prevCGPA[totalStudents]=0;
+// if not than we ask for the prevous CHPA
+    if(prevCredit[totalStudents]>0){
+        cout<<"Previous CGPA (0 to 4): ";
+        prevCGPA[totalStudents]=getFloat(0.0,4.0);
+
+    }
+// CLEARS THE OLD SLOT FOR THE NEWLY ADED STUDENT 
+// IMAGINE WE DELETED A STUDENT HIS DATA MAY STIL BE STORED SO WANT THAT TO RESET TO ZERO
+// THATS WHY WE USE THIS FUNCTION
+
+    for(int c=0;c<MAXC;c++)
+    clearCell(totalStudents,c);
+    totalStudents++;
+    cout<<"Student added.\n";
+
+
+}
 
 

@@ -78,7 +78,50 @@ void saveALL(){
         }
         file<<attendanceMin<<"\n";
     }
- 
+}
+// when you close the program the memory from the ram is gone
+//LoadAll function brings all the data form memory into ram
+void loadAll(){
+    ifstream file("data.txt");
+    //it checks if file exist and student count is readable from the file 
+    if(!file||!(file>>totalStudents)){
+        totalStudents=0;
+        return;
+    }
+
+    //Damping the count to allowed capacity which is 50
+    if(totalStudents>MAXS){
+        totalStudents=MAXS;
+    }
+
+    // student array are restored
+    for(int s=0; s<totalStudents; s++)
+    file>>studentId[s]>>prevCredits[s]>>prevCGPA[s];
+// calling the function
+    loadUsers(file,instructorId,totalInstructors,MAXI);
+// if count couldnt be read it resets it back to zero
+    if(!(file>>totalCourses)){
+        totalCourses=0;
+    }
+
+    // Same damping thing from above just with different variable
+    if(totalCourses>MAXC){
+        totalCourses=MAXI;
+    }
+// for each course it restores (code, name m credit, teacher an lectures)
+    for(int c=0; c<totalCourses;c++)
+    file>>courseCode[c]>>courseName[c]>>courseCredit[c]>>courseTeacher[c]
+    >>lecturesHeld[c];
+//These stores information for a particular student 
+//outer loop selects the student
+//inner loop selects courses belonging to each student
+    for(int s=0; s<totalStudents; s++)
+    for(int c=0;c<totalCourses;c++)
+    file>>enrolled[s][c]>>marks[s][c]>>attended[s][c]>>grade[s][c];
+// if the attendance value cant be read it falls back to 80
+    if(!(file>>attendanceMin)){
+        attendanceMin=80;
+    }
 
 }
 

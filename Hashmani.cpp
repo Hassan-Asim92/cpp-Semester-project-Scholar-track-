@@ -1,8 +1,8 @@
 #include "ScholarTrack.h"
 #include<iostream>
-using namespace std;
 #include<fstream>
-#include<sstream>
+#include<string>
+using namespace std;
 //GLOBAL VARIABLE DECLARATION
 string studentId[MAXS], // it stores the id of the students
 instructorId[MAXI]; // stores the id of the instructors
@@ -49,6 +49,132 @@ void loadUsers(ifstream &file, string id[],int &count, int limit ){
     if(!(file>>count)){ count =0; return;}
     if(count>limit) count=limit;
     for(int i =0; i<count; i++)file>>id[i];
+}
+//savesUser only saves instructors data
+//saveALL saves ENTIRE system data
+// It is an central saving manager
+
+//RAM TO MEMORY
+void saveALL(){
+    ofstream file("data.txt");
+    if(!file) return; // if opening fails stop teh function
+    file<<totalStudents<<"\n"; // writes number of students
+    for(int s=0;s<totalStudents;s++){
+        file<<studentId[s]<<" "<< prevCredits[s]<<" "<<prevCGPA[s]<<"\n";
+ }
+    saveUsers(file,instructorId,totalInstructors); // it saves instructor count and IDs
+    file<<totalCourses<<"\n"; // writes number of courses
+    //This loops through every exisisting loop 
+    for(int c=0;c<totalCourses;c++)
+    file<<courseCode[c]<<" "<<courseName[c]<<" "<<courseCredit[c]<<""
+    <<courseTeacher[c]<<" "<<lectureHeld[c]<<"\n";
+
+
+    // outer loop selects a student 
+    // inner loop visits every course for that student
+    for (int s=0; s<totalStudents;s++){
+        for(int c=0;c<totalCourses;c++){
+            file<<enrolled[s][c]<<" "<<marks[s][c]<<" "<<attended[s][c]<<" "<<grade[s][c]<<"\n";
+        }
+        file<<attendanceMin<<"\n";
+    }
+}
+// when you close the program the memory from the ram is gone
+//LoadAll function brings all the data form memory into ram
+void loadAll(){
+    ifstream file("data.txt");
+    //it checks if file exist and student count is readable from the file 
+    if(!file||!(file>>totalStudents)){
+        totalStudents=0;
+        return;
+    }
+
+    //Damping the count to allowed capacity which is 50
+    if(totalStudents>MAXS){
+        totalStudents=MAXS;
+    }
+
+    // student array are restored
+    for(int s=0; s<totalStudents; s++)
+    file>>studentId[s]>>prevCredits[s]>>prevCGPA[s];
+// calling the function
+    loadUsers(file,instructorId,totalInstructors,MAXI);
+// if count couldnt be read it resets it back to zero
+    if(!(file>>totalCourses)){
+        totalCourses=0;
+    }
+
+    // Same damping thing from above just with different variable
+    if(totalCourses>MAXC){
+        totalCourses=MAXI;
+    }
+// for each course it restores (code, name m credit, teacher an lectures)
+    for(int c=0; c<totalCourses;c++)
+    file>>courseCode[c]>>courseName[c]>>courseCredit[c]>>courseTeacher[c]
+    >>lecturesHeld[c];
+//These stores information for a particular student 
+//outer loop selects the student
+//inner loop selects courses belonging to each student
+    for(int s=0; s<totalStudents; s++)
+    for(int c=0;c<totalCourses;c++)
+    file>>enrolled[s][c]>>marks[s][c]>>attended[s][c]>>grade[s][c];
+// if the attendance value cant be read it falls back to 80
+    if(!(file>>attendanceMin)){
+        attendanceMin=80;
+    }
+
+}
+//----ADMIN PORTAL------
+ 
+void clearCell(int s, int c){
+    // resest the dat at a specified matrix position
+    //IT ONLY RESETS IT DOES NOT DELETE
+    //
+    enrolled[s][c];
+    marks[s][c];
+    attended[s][c];
+    grade[s][c]='-';
+
+}
+//When admin choses add function
+
+void addStudent(){
+    // checks if there is room for new addition
+    if(totalStudents>=MAXS){
+        cout<<"Student list is full.\n";
+        return;
+    }
+    //Getting the student Id
+    cout<<"Student Id: ";
+    string newId = getWord();
+//Checks for duplicate id
+    if(findIndex(studentId,totalStudents,newId,0)!=-1){
+        cout<<"This Id already exists.\n";
+        return;
+    }
+    // Student Ids enters actuall array
+    studentId[totalStudents]=newId;
+    cout<<"Previous credit(0 if new): ";
+    prevCredits[totalStudents]=getNumber(0,200);
+// admin enters students previouslycompleted credits 
+// it is set to zero if he is a new student
+    prevCGPA[totalStudents]=0;
+// if not than we ask for the prevous CHPA
+    if(prevCredit[totalStudents]>0){
+        cout<<"Previous CGPA (0 to 4): ";
+        prevCGPA[totalStudents]=getFloat(0.0,4.0);
+
+    }
+// CLEARS THE OLD SLOT FOR THE NEWLY ADED STUDENT 
+// IMAGINE WE DELETED A STUDENT HIS DATA MAY STIL BE STORED SO WANT THAT TO RESET TO ZERO
+// THATS WHY WE USE THIS FUNCTION
+
+    for(int c=0;c<MAXC;c++)
+    clearCell(totalStudents,c);
+    totalStudents++;
+    cout<<"Student added.\n";
+
+
 }
 
 

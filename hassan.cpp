@@ -16,3 +16,4 @@ void pauseScreen()
     string dummy;
     getline(cin,dummy);
 }
+

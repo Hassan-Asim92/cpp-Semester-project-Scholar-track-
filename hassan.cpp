@@ -12,8 +12,31 @@ void clearScreen()
 
 void pauseScreen()
 {
-    cout<<"\nPress Enter to continue...";
+    cout<<"\nPress Enter to continue...";  
     string dummy;
-    getline(cin,dummy);
+    getline(cin,dummy);     //this function prints 'Press Enter to continue' and waits for the user to press enter using getline().
 }
 
+void line(char ch)
+{
+    for(int i=0 ; i<56 ; i++)
+    {
+        cout<<ch;
+    }
+    cout<<"\n";  //prints a horizontal line of 56 copies of the given character, than a newline.
+}
+
+void printCol(string text , int width)
+{
+    cout<<text;
+    for(int i = text.length() ; i < width ; i++)
+    {
+        cout<<" ";
+    }  //prints text then pads it with spaces up to width,so table columns line up.
+}
+
+void print2(float val)
+{
+    int v = (int)(val * 100 + 0.5);
+    cout<<v/100<<"."<<(v % 100 < 10 ? "0" : "")<<v % 100;
+}

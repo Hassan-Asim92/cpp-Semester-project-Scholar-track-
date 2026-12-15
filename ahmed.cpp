@@ -18,3 +18,4 @@ if (role ==3) i =  findIndex(studentId, totalStudents, id, 0);
 }
 
 // just a experiment 
+// after recovery of commit

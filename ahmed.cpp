@@ -3,6 +3,27 @@
 #include "ScholarTrack.h"
 
 
+string getWord(){
+
+string s;
+cin>>s;
+cin.ignore(1000, '\n');
+return s;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 //login and app loop
 void login(int role){
 
@@ -14,8 +35,12 @@ int i =-1;
 if (role ==2) i =  findIndex(instructorId, totalInstructors, id, 0);
 if (role ==3) i =  findIndex(studentId, totalStudents, id, 0);
 
+if(pass != PASSWORD) cout<<"Wrong ID or password.\n";
+else if (role == 1 && id == "admin") adminMenu(); // admin menu to be defined by hashmani
+else if (role == 2 && i !=-1) instructorMenu(i);
+else if (role == 3 && i !=-1) instructorMenu(i);
+else cout<<"Wrong ID or password.\n";
+
+if (pass != PASSWORD || (role == 1 && id != "admin") || (role > 1 && i == -1)) pauseScreen(); // pauseScreen to be defined later
 
 }
-
-// just a experiment 
-// after recovery of commit

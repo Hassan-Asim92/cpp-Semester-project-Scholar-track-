@@ -124,4 +124,17 @@ void loadAll(){
     }
 
 }
+//----ADMIN PORTAL------
+ 
+void clearCell(int s, int c){
+    // resest the dat at a specified matrix position
+    //IT ONLY RESETS IT DOES NOT DELETE
+    //
+    enrolled[s][c];
+    marks[s][c];
+    attended[s][c];
+    grade[s][c]='-';
+
+}
+
 

@@ -1,8 +1,8 @@
 #include "ScholarTrack.h"
 #include<iostream>
-using namespace std;
 #include<fstream>
-#include<sstream>
+#include<string>
+using namespace std;
 //GLOBAL VARIABLE DECLARATION
 string studentId[MAXS], // it stores the id of the students
 instructorId[MAXI]; // stores the id of the instructors

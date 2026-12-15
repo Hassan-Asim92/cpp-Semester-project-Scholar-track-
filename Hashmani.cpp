@@ -50,5 +50,35 @@ void loadUsers(ifstream &file, string id[],int &count, int limit ){
     if(count>limit) count=limit;
     for(int i =0; i<count; i++)file>>id[i];
 }
+//savesUser only saves instructors data
+//saveALL saves ENTIRE system data
+// It is an central saving manager
 
+//RAM TO MEMORY
+void saveALL(){
+    ofstream file("data.txt");
+    if(!file) return; // if opening fails stop teh function
+    file<<totalStudents<<"\n"; // writes number of students
+    for(int s=0;s<totalStudents;s++){
+        file<<studentId[s]<<" "<< prevCredits[s]<<" "<<prevCGPA[s]<<"\n";
+ }
+    saveUsers(file,instructorId,totalInstructors); // it saves instructor count and IDs
+    file<<totalCourses<<"\n"; // writes number of courses
+    //This loops through every exisisting loop 
+    for(int c=0;c<totalCourses;c++)
+    file<<courseCode[c]<<" "<<courseName[c]<<" "<<courseCredit[c]<<""
+    <<courseTeacher[c]<<" "<<lectureHeld[c]<<"\n";
+
+
+    // outer loop selects a student 
+    // inner loop visits every course for that student
+    for (int s=0; s<totalStudents;s++){
+        for(int c=0;c<totalCourses;c++){
+            file<<enrolled[s][c]<<" "<<marks[s][c]<<" "<<attended[s][c]<<" "<<grade[s][c]<<"\n";
+        }
+        file<<attendanceMin<<"\n";
+    }
+ 
+
+}
 

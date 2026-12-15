@@ -40,3 +40,10 @@ void print2(float val)
     int v = (int)(val * 100 + 0.5);
     cout<<v/100<<"."<<(v % 100 < 10 ? "0" : "")<<v % 100;
 }
+
+//-------STUDENT CALCULATIONS, POINTERS & RECURSION--------
+
+int attendancePercent(int s,int c)
+{
+    return lecturesHeld[c] == 0 ? 100 : attended[s][c]*100/lecturesHeld[c];
+}  // Calculates a student's attendance percentage in a course, returning 100 if no lectures have been held.

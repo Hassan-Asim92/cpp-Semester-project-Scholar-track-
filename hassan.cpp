@@ -47,3 +47,12 @@ int attendancePercent(int s,int c)
 {
     return lecturesHeld[c] == 0 ? 100 : attended[s][c]*100/lecturesHeld[c];
 }  // Calculates a student's attendance percentage in a course, returning 100 if no lectures have been held.
+
+
+void getAttendance (int s,int c, int *a , int *h)  //pointers 
+{
+    *a = attended[s][c];
+    *h = lecturesHeld[c];      //Gets attendance data using pointers.
+}
+
+// RECURSION (backtracking): finds minimum grades to reach target CGPA

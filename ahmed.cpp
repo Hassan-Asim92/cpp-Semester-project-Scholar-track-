@@ -40,6 +40,16 @@ return s;
 
 }
 
+// recursion: search list[] starting at index i
+int findIndex(string list[] , int count , string key , int i){
+if(i >= count)
+return -1;
+
+if(list[i] == key)
+return i;
+return findIndex(list , count , key , i+1);
+}
+
 
 //login and app loop
 void login(int role){

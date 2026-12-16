@@ -54,3 +54,5 @@ void getAttendance (int s,int c, int *a , int *h)  //pointers
     *a = attended[s][c];
     *h = lecturesHeld[c];      //Gets attendance data using pointers.
 }
+
+// RECURSION (backtracking): finds minimum grades to reach target CGPA

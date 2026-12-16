@@ -7,7 +7,6 @@ int getNumber(int low , int high){
 int x;
 cin>>x;
 while(cin.fail() || x < low || x > high ){
-
 cin.clear();
 cin.ignore(1000, '\n');
 cout<<"Wrong input. Enter "<< low << " to "<< high << ": ";
@@ -16,6 +15,21 @@ cin >> x;
 cin.ignore(1000 , '\n');
 return x;
 }
+
+float getFloat(float low , float high){
+float x;
+cin>>x;
+while(cin.fail() || x < low || x > high){
+cin.clear();
+cin.ignore(1000 , '\n');
+cout<<"Wrong input. Enter "<< low <<" to "<< high <<": ";
+cin>>x;
+}
+cin.ignore(1000 , '\n');
+return x;
+}
+
+
 
 string getWord(){
 

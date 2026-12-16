@@ -2,6 +2,20 @@
 
 #include "ScholarTrack.h"
 
+// input and recursive search 
+int getNumber(int low , int high){
+int x;
+cin>>x;
+while(cin.fail() || x < low || x > high ){
+
+cin.clear();
+cin.ignore(1000, '\n');
+cout<<"Wrong input. Enter "<< low << " to "<< high << ": ";
+cin >> x;
+}
+cin.ignore(1000 , '\n');
+return x;
+}
 
 string getWord(){
 
@@ -11,17 +25,6 @@ cin.ignore(1000, '\n');
 return s;
 
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 //login and app loop

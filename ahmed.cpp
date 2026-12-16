@@ -47,8 +47,45 @@ return -1;
 
 if(list[i] == key)
 return i;
+
 return findIndex(list , count , key , i+1);
 }
+
+// grading and analytics engine
+float pointOf(char letter){
+// pass by value 
+for(int i=0; i<5;i++)
+if(gradeLetters[i] == letter)
+return gradePoints[i];
+return 0.0;
+}
+
+void getStats(int list[] , int n , float &mean , float &sd){
+    // array + reference
+if(n<=0){
+    mean = 0;
+    sd=0;
+    return ;
+}
+float sum = 0 , sq =0;
+
+for(int i = 0; i <n ; i++)
+sum += list[i];
+mean = sum / n;
+
+for(int i = 0; i<n;i++)
+sq += (list[i] - mean) * (list[i] - mean);
+sd = sqrt(sq / n);
+}
+
+
+
+
+
+
+
+
+
 
 
 //login and app loop

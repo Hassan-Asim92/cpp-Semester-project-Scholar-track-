@@ -277,3 +277,36 @@ void showPortfolio(int me) {
     // Displays a message if the portfolio is empty.
     if (count == 0) cout << "  (none added yet)\n";
 }
+
+
+
+// Displays the student menu and handles all student portal operations.
+void studentMenu(int me) {
+    int choice;
+    do {
+        // Clears the screen and displays the student menu.
+        clearScreen(); line('='); cout << "  STUDENT MENU (" << studentId[me] << ")\n"; line('=');
+        cout << " 1. My courses & attendance\n 2. My CGPA & risk status\n"
+             << " 3. Target CGPA planner\n 4. Attendance calculator (miss/need)\n"
+             << " 5. Add to portfolio\n 6. Show portfolio\n 0. Logout\nChoice: ";
+
+        // Takes the student's menu choice.
+        choice = getNumber(0, 6);
+
+        // Calls the selected student portal function.
+        switch (choice) {
+        case 1: showMyCourses(me); break;
+        case 2: showCGPA(me); break;
+        case 3: targetPlanner(me); break;
+        case 4: attendanceCalculator(me); break;
+        case 5: addPortfolio(me); break;
+        case 6: showPortfolio(me); break;
+        }
+
+        // Pauses the screen after each operation unless the student logs out.
+        if (choice != 0) pauseScreen();
+
+    } while (choice != 0); // Repeats the menu until the student chooses logout.
+}
+
+//END OF HASSAN'S CPP file :)

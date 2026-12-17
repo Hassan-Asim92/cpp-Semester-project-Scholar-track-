@@ -305,3 +305,23 @@ void addCourse(){
 }
 
 
+// Function to assign instructors
+void assignInstructor(){
+    cout<<"Course code: ";
+    // finds the course
+    int c = findIndex(courseCode,totalCourses,getWord(),0);
+// gets instructor id
+    cout<<"Instructor ID: ";
+    string id= getWord();
+    int i=findIndex(instructorId,totalInstructors,id,0);
+// checks if they exist
+    if(c==-1||i==-1){
+        cout<<"Course or Instructors not found.\n";
+        return;
+    }
+// assigns them
+    courseTeacher[c]=id;
+    cout<<"Instructor Assigned.\n";
+}
+
+

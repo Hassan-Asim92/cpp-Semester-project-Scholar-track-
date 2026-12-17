@@ -358,7 +358,13 @@ void changeEnroll(int value){
 
 
      }
-
+     // allow sto admin to change the minimum attendance requiremnet 
+     void setAttendance(int *p){
+        cout<<"New minimum attendance% (50 to 99)";
+        // pointer 
+        *p=getNumber(50, 99);
+        cout<<"Minimum attendance updated to "<<*p<<"%.\n";
+         }
 
 
 

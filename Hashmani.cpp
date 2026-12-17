@@ -243,4 +243,32 @@ void deleteStudent(){
 
 }
 
+void deletdInstructor(){
+    // takes instructor id from teh admin
+    cout<<"Instructor ID to deleted: ";
+    string id= getWord();
+    // find index searches for that ID
+    int i=findIndex(instructorId,totalInstructors,id,0);
+// if its not found it exist the code
+    if(i==-1){
+        cout<<"Instructor not found \n";
+        return;
+    }
+// It check every course if deleted instructor teaches a course
+    for(int c=0; c<totalCourses; c++){    
+    // if it does it becomes none
+        if(courseTeacher[c]==id){
+    courseTeacher[c]="none";}
+    }
+// we dont need to instructor to copy position because it does not have any record 
+// we first decrease the count becasue we dont want course to keep reffering to instructor who no longer exist
+// for student we need to copy marks first so after copying we decrement 
+// but both do same operation 
+    instructorId[i]=instructorId[--totalInstructors];
+    cout<<"Instructor deleted.\n";
+}
+
+
+
+
 

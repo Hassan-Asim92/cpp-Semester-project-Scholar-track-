@@ -166,15 +166,261 @@ void addStudent(){
 
     }
 // CLEARS THE OLD SLOT FOR THE NEWLY ADED STUDENT 
-// IMAGINE WE DELETED A STUDENT HIS DATA MAY STIL BE STORED SO WANT THAT TO RESET TO ZERO
+// IMAGINE WE DELETED A STUDENT HIS `DATA MAY STIL BE STORED SO WANT THAT TO RESET TO ZERO
 // THATS WHY WE USE THIS FUNCTION
 
     for(int c=0;c<MAXC;c++)
     clearCell(totalStudents,c);
     totalStudents++;
     cout<<"Student added.\n";
+}
 
+
+
+// Function to add new instructor to Scholar Track
+// Parameter string[id] is the array that stores the instructors Id
+//Parameter count is the actual numbe rof instructors and reference allows updating it 
+//Parameter limit is the maximum number of instructor allowed
+void addInstructor (string id[], int &count, int limit){
+//First condition checks the capacity 
+    if(count>=limit){
+        cout<<"Instructor list is full \n";
+        return;
+    }
+// This part  get the instructor ID
+    cout<<"Instructor ID: ";
+    string newId = getWord();
+    
+//This part (findIndex) searches for the existing ID,
+//It checks wether newID is already present
+//!=-1 means the ID already exist
+    if(findIndex(id,count,newId,0)!=-1){
+        cout<<"This ID already exist.\n";
+        return;
+    }
+//This part uses current value first and the increments 
+    id[count++]=newId;
+    cout<<"Instructor added.\n";
+}
+
+
+//This function deleted the student 
+void deleteStudent(){
+    cout<<"Student ID to delete; ";
+    //This function gets the id entered by the user
+    //student id is the array that is being searched
+    //total student tell findindex how many ids to search
+    //i stores the index where student was stores
+    int i=findIndex(studentId,totalStudents,getWord(),0);
+// If not found it exists without deleting anything
+    if(i==-1){
+        cout<<"Student not found.\n";
+        return;
+    }
+
+    // we subtract by -1 becasue the array starts from 0 
+    // so if there are 3 student the last studnet would at index 2
+    int last = totalStudents -1;
+
+    // last student takes sthe position 
+    studentId[i]=studentId[last];
+    prevCredit[i]=prevCredits[last];
+    prevCGPA[i]=prevCGPA[last];
+// last student record also takes position 
+
+    for(int c=0; c<MAXC;c++){
+        enrolled[i][c]=enrolled[last][c];
+        marks[i][c]=marks[last][c];
+        attended[i][c]=attended[last][c];
+        grade[i][c]=grade[last][c];
+ //finds the student , replace their position with last student s complete data, 
+ //clears the row and decreas etotal student by 1
+
+        clearCell(last,c);
+    }
+    totalStudents--;
+    cout<<"Students deleted.\n";
 
 }
 
+void deletdInstructor(){
+    // takes instructor id from teh admin
+    cout<<"Instructor ID to deleted: ";
+    string id= getWord();
+    // find index searches for that ID
+    int i=findIndex(instructorId,totalInstructors,id,0);
+// if its not found it exist the code
+    if(i==-1){
+        cout<<"Instructor not found \n";
+        return;
+    }
+// It check every course if deleted instructor teaches a course
+    for(int c=0; c<totalCourses; c++){    
+    // if it does it becomes none
+        if(courseTeacher[c]==id){
+    courseTeacher[c]="none";}
+    }
+// we dont need to instructor to copy position because it does not have any record 
+// we first decrease the count becasue we dont want course to keep reffering to instructor who no longer exist
+// for student we need to copy marks first so after copying we decrement 
+// but both do same operation 
+    instructorId[i]=instructorId[--totalInstructors];
+    cout<<"Instructor deleted.\n";
+}
+
+
+// This function adds courses
+void addCourse(){
+// checks wether the course list is full
+    if(totalCourses>=MAXC){
+        cout<<"Course list is full \n ";
+        return;
+    }
+    // gets the course code from the admin
+    cout<<"Course code: ";
+    string code = getWord();
+    // checks for the duplicate
+    if(findIndex(courseCode,totalCourses,code,0)!=-1){
+        cout<<"This course already exist.\n";
+        return;
+    }
+
+    // because the totalcourse also tells the index which is empty
+    // because if studenst are 3 so teh index would be (0 1 2) and our data would got to index (3)
+    // totalscourses also is 3 so they both same 
+    courseCode[totalCourses]=code;
+    courseName[totalCourses]=getWord();
+    courseCredit[totalCourses]=getNumber(1,4);
+
+
+    courseTeacher[totalCourses]="none";
+    lecturesHeld[totalCourses]=0;
+// changes student row 
+// clears the cell for new course
+    for(int s=0;s<MAXS;s++){
+        clearCell(s,totalCourses);
+
+        totalCourses++;
+    cout<<"Courses added.\n";    }
+}
+
+
+// Function to assign instructors
+void assignInstructor(){
+    cout<<"Course code: ";
+    // finds the course
+    int c = findIndex(courseCode,totalCourses,getWord(),0);
+// gets instructor id
+    cout<<"Instructor ID: ";
+    string id= getWord();
+    int i=findIndex(instructorId,totalInstructors,id,0);
+// checks if they exist
+    if(c==-1||i==-1){
+        cout<<"Course or Instructors not found.\n";
+        return;
+    }
+// assigns them ids
+    courseTeacher[c]=id;
+    cout<<"Instructor Assigned.\n";
+}
+
+// Function handles both enrolling and dropping
+void changeEnroll(int value){
+    // finds the student and the course
+    cout<<"Student ID";
+    int s =findIndex(studentId,totalStudents,getWord(),0);
+    cout<<"Course Code";
+    int c=findIndex(courseCode,totalCourses,getWord(),0);
+
+    //checks wether they exist
+     if (s==1||c==-1){
+        cout<<"Student or course not found\n.";
+        return;
+     }
+     //prevent duplicate actions
+//if we are enrolling but its already enrolled
+     if(value==1&&enrolled[s][c]==1){
+        cout<<"Student is already enrolled. \n";
+        return;
+     }
+     //if we are dropping but he is not enrolled
+     if(value==0&&enrolled[s][c]==0){
+        cout<<"Student is not enrolled in this course\n";
+        return;
+
+        // clear old records
+     }
+     clearCell(s,c);
+     //set enrollement status
+     //1--->enrolled
+     //0--->dropped
+     enrolled[s][c]=value;
+
+
+     }
+     // allow sto admin to change the minimum attendance requiremnet 
+     void setAttendance(int *p){
+        cout<<"New minimum attendance% (50 to 99)";
+        // pointer 
+        *p=getNumber(50, 99);
+        cout<<"Minimum attendance updated to "<<*p<<"%.\n";
+         }
+
+         void viewAll(){
+            //NOT DECLARED IN SCHOLARTRACK
+           Line('-');// prints horizontle seperator;
+            cout<<"STUDENT("<<totalStudents<<")\n";// displays how many students are registered
+            //printCol is just a helper function that prints text in fixed width and column
+            // number 10 or 9 represents its width
+            printCol("ID",10);
+            printCol("PrevCr",9);
+            printCol("CGPA",9);
+            cout<<"Status\n";
+            //visits every registered student
+            for(int s=0;s<totalStudents;s++){
+                float pts cr;
+                // local variables are created
+                //this function calculate these value for the current student
+                getCGPAData(s,pts,cr);
+                // prints student id and previous credit
+                printCol(studentId[s],10);
+                printCol(to_string(prevCredits[s],)9);
+                //to_string convert integer prevCredit into string so printcol can dsplay it
+                // if credits are greater than zeri it calculates CGPA
+                if(cr>0){
+                    print2(pts/cr);
+                    cout<<"  ";
+
+                }
+                else printCol("N/A",9);
+                //calls riskstatus  to display current student academic risk status 
+                cout<<riskStatus(s)<<"\n";
+            }
+            // INSTRUCTOR SECTION
+
+        cout<<"\nINSTRUCTOR("<<totalInstructors<<")\n";
+        // DISPLAY NUMBER OF REGISTERED INSTRUCTOR
+        for(int i=0; i<totalInstructors;i++){
+            cout<<instructorId[i]<<" ";
+                }
+                // COURSES SECTION
+                cout<<"\n\nCOURSES("<<totalCourses<<")\n";
+                //These are course table headings
+                printCol("Code",9);printCol("Name",20);
+                printCol("Cr",5);printCol("Teacher",11);
+                cout<<"Lectures\n";
+                //loops through every registered course
+                for(int c=0; c<totalCourses;c++){
+                    // for each coure it displays information
+                    printCol(courseCode[c],9);
+                    printCol(courseName[c],20);
+                    printCol(to_string(courseCredit[c]),5);
+                    printCol(courseTeacher[c],11);
+                    cout<<lecturesHeld[c]<<"\n";
+                }
+                //displays current attendance requirement 
+                cout<<"\nMinimum attendance: "<<attendanceMin<<"%n";
+                // final seperator
+                line('-');
+         }
 

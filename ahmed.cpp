@@ -7,7 +7,6 @@ int getNumber(int low , int high){
 int x;
 cin>>x;
 while(cin.fail() || x < low || x > high ){
-
 cin.clear();
 cin.ignore(1000, '\n');
 cout<<"Wrong input. Enter "<< low << " to "<< high << ": ";
@@ -17,14 +16,108 @@ cin.ignore(1000 , '\n');
 return x;
 }
 
-string getWord(){
 
+
+float getFloat(float low , float high){
+float x;
+cin>>x;
+while(cin.fail() || x < low || x > high){
+cin.clear();
+cin.ignore(1000 , '\n');
+cout<<"Wrong input. Enter "<< low <<" to "<< high <<": ";
+cin>>x;
+    }
+cin.ignore(1000 , '\n');
+return x;
+}
+
+
+
+string getWord(){
 string s;
 cin>>s;
 cin.ignore(1000, '\n');
 return s;
-
 }
+
+
+
+// recursion: search list[] starting at index i
+int findIndex(string list[] , int count , string key , int i){
+if(i >= count)
+return -1;
+if(list[i] == key)
+return i;
+return findIndex(list , count , key , i+1);
+}
+
+
+
+// grading and analytics engine
+float pointOf(char letter){
+// pass by value 
+for(int i=0; i<5;i++)
+if(gradeLetters[i] == letter)
+return gradePoints[i];
+return 0.0;
+}
+
+
+
+void getStats(int list[] , int n , float &mean , float &sd){
+    // array + reference
+if(n<=0){
+    mean = 0;
+    sd=0;
+    return ;}
+float sum = 0 , sq =0;
+for(int i = 0; i <n ; i++)
+    {sum += list[i];}
+mean = sum / n;
+for(int i = 0; i<n;i++)
+    {sq += (list[i] - mean) * (list[i] - mean);}
+sd = sqrt(sq / n);
+}
+
+
+
+void getMinMax(int list[] , int n , int *minVal , int *maxVal){
+// array + pointers
+if(n<=0){
+    *minVal =0 ;
+    *maxVal =0 ;
+    return ;}
+*minVal =list[0];
+*maxVal =list[0];
+for(int i =1; i<n;i++){
+    if(list[i] < *minVal) *minVal = list[i];
+    if(list[i] > *maxVal) *maxVal = list[i];
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 //login and app loop

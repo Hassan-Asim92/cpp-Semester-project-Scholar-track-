@@ -174,3 +174,64 @@ void targetPlanner(int me) {
     line('-');
 }
 
+/*
+This function helps students calculate and plan their attendance.
+It displays all enrolled courses with their current attendance and
+allows the student to select a course. It takes the current attendance
+and target percentage, then calculates how many classes the student
+can miss or how many consecutive classes they need to attend to reach
+the target. It also allows the student to enter total semester lectures
+to calculate the maximum number of additional classes they can miss.
+*/
+void attendanceCalculator(int me) {
+    cout << "\nYour courses:\n";
+    int enrolledCount = 0;
+    for (int c = 0; c < totalCourses; c++) {
+        if (enrolled[me][c] == 1) {
+            cout << "  " << courseCode[c] << " (" << courseName[c] << ") - "
+                 << attended[me][c] << "/" << lecturesHeld[c] << " (" << attendancePercent(me, c) << "%)\n";
+            enrolledCount++;
+        }
+    }
+    if (enrolledCount == 0) { cout << "Not enrolled in any courses.\n"; return; }
+
+    cout << "Enter course code: ";
+    int c = findIndex(courseCode, totalCourses, getWord(), 0);
+    if (c == -1 || enrolled[me][c] == 0) { cout << "Not enrolled in this course.\n"; return; }
+
+    int a, h;
+    getAttendance(me, c, &a, &h); // pointers fill a and h
+    cout << "Target % (0 for default " << attendanceMin << "%, or 50-99): ";
+    int target = getNumber(0, 99);
+    if (target == 0) target = attendanceMin;
+    else if (target < 50) target = 50;
+
+    line('-');
+    cout << "ATTENDANCE PLANNER (" << courseCode[c] << ")\nAttended: " << a << "/" << h
+         << " (" << attendancePercent(me, c) << "%) | Target: " << target << "%\n";
+    if (h == 0) { cout << "No lectures held yet.\n"; return; }
+
+    if (a * 100 >= target * h) {
+        int canMiss = 0;
+        while (a * 100 >= target * (h + canMiss + 1)) canMiss++;
+        if (canMiss > 0)
+            cout << "SAFE! You can miss the next " << canMiss
+                 << " class(es) in a row (stays at " << (a * 100 / (h + canMiss)) << "%).\n";
+        else cout << "ON THE BORDER! You cannot miss the next class.\n";
+    } else {
+        int need = 0;
+        while ((a + need) * 100 < target * (h + need)) need++;
+        cout << "BELOW TARGET! Attend the next " << need << " class(es) in a row to reach " << target << "%.\n";
+    }
+
+    cout << "Total semester lectures (or 0 to skip): ";
+    int totalSem = getNumber(0, 200);
+    if (totalSem > 0) {
+        if (totalSem < h) { cout << "Cannot be less than held lectures (" << h << ").\n"; return; }
+        int minNeed = (target * totalSem + 99) / 100, maxAttend = a + (totalSem - h);
+        if (maxAttend < minNeed) cout << "Cannot reach " << target << "% in " << totalSem << " lectures.\n";
+        else cout << "You can miss at most " << (maxAttend - minNeed)
+                  << " more class(es) out of " << (totalSem - h) << " remaining.\n";
+    }
+    line('-');
+}

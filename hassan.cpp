@@ -87,6 +87,7 @@ bool findPlan(int i, int n, int credits[], int plan[], float points, float total
 
        // Return false if no grade combination achieves the target.
     return false;
+}
 
     // ---------- STUDENT PORTAL ----------
 void showMyCourses(int me) {

@@ -255,3 +255,25 @@ void addPortfolio(int me) {
 
     cout << "Added to portfolio.\n";
 }
+
+
+// Displays the student's portfolio along with their academic performance and courses.
+void showPortfolio(int me) {
+    cout << "\nPORTFOLIO (" << studentId[me] << ")\n";
+
+    // Displays the student's CGPA and enrolled courses.
+    showCGPA(me); showMyCourses(me);
+
+    cout << "Projects / Certificates / Skills:\n";
+
+    // Opens the student's personal portfolio file for reading.
+    ifstream file("portfolio_" + studentId[me] + ".txt");
+
+    string text; int count = 0;
+
+    // Reads and displays all saved portfolio entries.
+    while (getline(file, text)) { cout << text << "\n"; count++; }
+
+    // Displays a message if the portfolio is empty.
+    if (count == 0) cout << "  (none added yet)\n";
+}

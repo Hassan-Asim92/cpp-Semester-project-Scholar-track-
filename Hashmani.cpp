@@ -366,5 +366,61 @@ void changeEnroll(int value){
         cout<<"Minimum attendance updated to "<<*p<<"%.\n";
          }
 
+         void viewAll(){
+            //NOT DECLARED IN SCHOLARTRACK
+           Line('-');// prints horizontle seperator;
+            cout<<"STUDENT("<<totalStudents<<")\n";// displays how many students are registered
+            //printCol is just a helper function that prints text in fixed width and column
+            // number 10 or 9 represents its width
+            printCol("ID",10);
+            printCol("PrevCr",9);
+            printCol("CGPA",9);
+            cout<<"Status\n";
+            //visits every registered student
+            for(int s=0;s<totalStudents;s++){
+                float pts cr;
+                // local variables are created
+                //this function calculate these value for the current student
+                getCGPAData(s,pts,cr);
+                // prints student id and previous credit
+                printCol(studentId[s],10);
+                printCol(to_string(prevCredits[s],)9);
+                //to_string convert integer prevCredit into string so printcol can dsplay it
+                // if credits are greater than zeri it calculates CGPA
+                if(cr>0){
+                    print2(pts/cr);
+                    cout<<"  ";
 
+                }
+                else printCol("N/A",9);
+                //calls riskstatus  to display current student academic risk status 
+                cout<<riskStatus(s)<<"\n";
+            }
+            // INSTRUCTOR SECTION
+
+        cout<<"\nINSTRUCTOR("<<totalInstructors<<")\n";
+        // DISPLAY NUMBER OF REGISTERED INSTRUCTOR
+        for(int i=0; i<totalInstructors;i++){
+            cout<<instructorId[i]<<" ";
+                }
+                // COURSES SECTION
+                cout<<"\n\nCOURSES("<<totalCourses<<")\n";
+                //These are course table headings
+                printCol("Code",9);printCol("Name",20);
+                printCol("Cr",5);printCol("Teacher",11);
+                cout<<"Lectures\n";
+                //loops through every registered course
+                for(int c=0; c<totalCourses;c++){
+                    // for each coure it displays information
+                    printCol(courseCode[c],9);
+                    printCol(courseName[c],20);
+                    printCol(to_string(courseCredit[c]),5);
+                    printCol(courseTeacher[c],11);
+                    cout<<lecturesHeld[c]<<"\n";
+                }
+                //displays current attendance requirement 
+                cout<<"\nMinimum attendance: "<<attendanceMin<<"%n";
+                // final seperator
+                line('-');
+         }
 

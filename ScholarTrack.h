@@ -58,3 +58,25 @@ void runApp(int c);
 
 //end of Ahmed-Tufail.cpp headerfile
 
+
+//START OF HASHMANI.CPP
+void saveUsers(ofstream &file,string id[],int count);
+void loadUsers(ifstream &file, string id[],int &count, int limit);
+void saveAll();
+void loadAll();
+void clearCell(int s, int c);
+void addStudent();
+void addInstructor(string id[],int &count,int limit);
+void deleteStudent();
+void deleteInstructor(string id[],int &count, int limit);
+void deleteStudent();
+void deleteInstructor();
+void addCourse();
+void assignInstructor();
+void changeEnroll(int value);
+void setAttendance(int *p);
+void viewAll();
+void adminMenu();
+// end of hashmani.cpp
+
+

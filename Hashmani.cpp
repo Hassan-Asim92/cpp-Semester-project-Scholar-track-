@@ -182,19 +182,65 @@ void addStudent(){
 //Parameter count is the actual numbe rof instructors and reference allows updating it 
 //Parameter limit is the maximum number of instructor allowed
 void addInstructor (string id[], int &count, int limit){
+//First condition checks the capacity 
     if(count>=limit){
         cout<<"Instructor list is full \n";
         return;
     }
+// This part  get the instructor ID
     cout<<"Instructor ID: ";
     string newId = getWord();
     
-
+//This part (findIndex) searches for the existing ID,
+//It checks wether newID is already present
+//!=-1 means the ID already exist
     if(findIndex(id,count,newId,0)!=-1){
         cout<<"This ID already exist.\n";
         return;
     }
+//This part uses current value first and the increments 
     id[count++]=newId;
     cout<<"Instructor added.\n";
 }
+
+
+//This function deleted the student 
+void deleteStudent(){
+    cout<<"Student ID to delete; ";
+    //This function gets the id entered by the user
+    //student id is the array that is being searched
+    //total student tell findindex how many ids to search
+    //i stores the index where student was stores
+    int i=findIndex(studentId,totalStudents,getWord(),0);
+// If not found it exists without deleting anything
+    if(i==-1){
+        cout<<"Student not found.\n";
+        return;
+    }
+
+    // we subtract by -1 becasue the array starts from 0 
+    // so if there are 3 student the last studnet would at index 2
+    int last = totalStudents -1;
+
+    // last student takes sthe position 
+    studentId[i]=studentId[last];
+    prevCredit[i]=prevCredits[last];
+    prevCGPA[i]=prevCGPA[last];
+// last student record also takes position 
+
+    for(int c=0; c<MAXC;c++){
+        enrolled[i][c]=enrolled[last][c];
+        marks[i][c]=marks[last][c];
+        attended[i][c]=attended[last][c];
+        grade[i][c]=grade[last][c];
+ //finds the student , replace their position with last student s complete data, 
+ //clears the row and decreas etotal student by 1
+
+        clearCell(last,c);
+    }
+    totalStudents--;
+    cout<<"Students deleted.\n";
+
+}
+
 

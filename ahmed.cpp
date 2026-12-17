@@ -65,18 +65,31 @@ void getStats(int list[] , int n , float &mean , float &sd){
 if(n<=0){
     mean = 0;
     sd=0;
-    return ;
-}
+    return ;}
 float sum = 0 , sq =0;
-
 for(int i = 0; i <n ; i++)
 sum += list[i];
 mean = sum / n;
-
 for(int i = 0; i<n;i++)
 sq += (list[i] - mean) * (list[i] - mean);
 sd = sqrt(sq / n);
 }
+
+void getMinMax(int list[] , int n , int *minVal , int *maxVal){
+// array + pointers
+if(n<=0){
+    *minVal =0 ;
+    *maxVal =0 ;
+    return ;}
+*minVal =list[0];
+*maxVal =list[0];
+for(int i =1; i<n;i++){
+    if(list[i] < *minVal) *minVal = list[i];
+    if(list[i] > *maxVal) *maxVal = list[i];
+  }
+}
+
+
 
 
 

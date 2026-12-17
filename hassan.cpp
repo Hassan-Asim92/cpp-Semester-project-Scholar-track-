@@ -87,4 +87,29 @@ bool findPlan(int i, int n, int credits[], int plan[], float points, float total
 
        // Return false if no grade combination achieves the target.
     return false;
+
+    // ---------- STUDENT PORTAL ----------
+void showMyCourses(int me) {
+    int count = 0;
+    line('-');
+    printCol("Code", 8); printCol("Name", 19); printCol("Cr", 4);
+    printCol("Marks", 7); printCol("Grade", 7); printCol("Rank", 6); cout << "Attendance\n";
+    for (int c = 0; c < totalCourses; c++) {
+        if (enrolled[me][c] == 1) {
+            count++;
+            int pct = attendancePercent(me, c);
+            printCol(courseCode[c], 8); printCol(courseName[c], 19); printCol(to_string(courseCredit[c]), 4);
+            if (grade[me][c] == '-') { printCol("-", 7); printCol("-", 7); printCol("-", 6); }
+            else { printCol(to_string(marks[me][c]), 7); printCol(string(1, grade[me][c]), 7); printCol(to_string(rankOf(me, c)), 6); }
+            cout << attended[me][c] << "/" << lecturesHeld[c] << " (" << pct << "%)";
+            if (pct < attendanceMin) cout << " [LOW]";
+            cout << "\n";
+        }
+    }
+    if (count == 0) cout << "Not enrolled in any courses.\n";
+    line('-');
+}             // Displays the student's enrolled courses with credits, marks, grades, rank, attendance percentage, and low attendance warnings.
+
+
+
 }

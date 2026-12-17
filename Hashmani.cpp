@@ -319,9 +319,46 @@ void assignInstructor(){
         cout<<"Course or Instructors not found.\n";
         return;
     }
-// assigns them
+// assigns them ids
     courseTeacher[c]=id;
     cout<<"Instructor Assigned.\n";
 }
+
+// Function handles both enrolling and dropping
+void changeEnroll(int value){
+    // finds the student and the course
+    cout<<"Student ID";
+    int s =findIndex(studentId,totalStudents,getWord(),0);
+    cout<<"Course Code";
+    int c=findIndex(courseCode,totalCourses,getWord(),0);
+
+    //checks wether they exist
+     if (s==1||c==-1){
+        cout<<"Student or course not found\n.";
+        return;
+     }
+     //prevent duplicate actions
+//if we are enrolling but its already enrolled
+     if(value==1&&enrolled[s][c]==1){
+        cout<<"Student is already enrolled. \n";
+        return;
+     }
+     //if we are dropping but he is not enrolled
+     if(value==0&&enrolled[s][c]==0){
+        cout<<"Student is not enrolled in this course\n";
+        return;
+
+        // clear old records
+     }
+     clearCell(s,c);
+     //set enrollement status
+     //1--->enrolled
+     //0--->dropped
+     enrolled[s][c]=value;
+
+
+     }
+
+
 
 

@@ -166,15 +166,35 @@ void addStudent(){
 
     }
 // CLEARS THE OLD SLOT FOR THE NEWLY ADED STUDENT 
-// IMAGINE WE DELETED A STUDENT HIS DATA MAY STIL BE STORED SO WANT THAT TO RESET TO ZERO
+// IMAGINE WE DELETED A STUDENT HIS `DATA MAY STIL BE STORED SO WANT THAT TO RESET TO ZERO
 // THATS WHY WE USE THIS FUNCTION
 
     for(int c=0;c<MAXC;c++)
     clearCell(totalStudents,c);
     totalStudents++;
     cout<<"Student added.\n";
-
-
 }
 
+
+
+// Function to add new instructor to Scholar Track
+// Parameter string[id] is the array that stores the instructors Id
+//Parameter count is the actual numbe rof instructors and reference allows updating it 
+//Parameter limit is the maximum number of instructor allowed
+void addInstructor (string id[], int &count, int limit){
+    if(count>=limit){
+        cout<<"Instructor list is full \n";
+        return;
+    }
+    cout<<"Instructor ID: ";
+    string newId = getWord();
+    
+
+    if(findIndex(id,count,newId,0)!=-1){
+        cout<<"This ID already exist.\n";
+        return;
+    }
+    id[count++]=newId;
+    cout<<"Instructor added.\n";
+}
 

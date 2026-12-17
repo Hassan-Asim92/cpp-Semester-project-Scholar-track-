@@ -113,3 +113,64 @@ void showMyCourses(int me) {
 
 
 
+// Displays the student's previous credits, CGPA, total graded credits, and academic risk status.
+void showCGPA(int me) {
+    float pts, cr;
+    getCGPAData(me, pts, cr);
+    line('-');
+    cout << "Previous credits : " << prevCredits[me] << " (Prev CGPA: "; print2(prevCGPA[me]); cout << ")\n";
+    if (cr == 0) cout << "Overall CGPA     : No graded credits yet.\n";
+    else { cout << "Total graded cr  : " << (int)cr << "\nOverall CGPA     : "; print2(pts / cr); cout << "\n"; }
+    cout << "Risk status      : " << riskStatus(me) << "\n";
+    line('-');
+}
+
+
+/*
+This function helps students plan their target CGPA by calculating
+their current academic performance and identifying ungraded courses.
+It calculates the possible CGPA range, asks the student for a target,
+and uses recursion and backtracking to find suitable grades for
+remaining courses. Finally, it displays the suggested grades and
+projected CGPA or informs the student if the target is impossible.
+*/
+void targetPlanner(int me) {
+    float pts, cr;
+    getCGPAData(me, pts, cr);
+    int leftCredit[MAXC], leftCourse[MAXC], n = 0;
+    float remCr = 0;
+    for (int c = 0; c < totalCourses; c++) {
+        if (enrolled[me][c] == 1 && grade[me][c] == '-') {
+            leftCredit[n] = courseCredit[c]; leftCourse[n++] = c; remCr += courseCredit[c];
+        }
+    }
+    if (n == 0) { cout << "No ungraded courses left to plan.\n"; return; }
+
+    float totalCr = cr + remCr, maxCGPA = (pts + 4.0 * remCr) / totalCr, minCGPA = pts / totalCr;
+    line('-');
+    cout << "TARGET CGPA PLANNER\nCurrent CGPA     : ";
+    if (cr > 0) { print2(pts / cr); cout << " (" << (int)cr << " cr)\n"; } else cout << "N/A (0 cr)\n";
+    cout << "Ungraded courses : " << n << " (" << (int)remCr << " credits)\nPossible range   : ";
+    print2(minCGPA); cout << " to "; print2(maxCGPA); cout << "\nTarget CGPA (0 to 4): ";
+    float target = getFloat(0.0, 4.0);
+
+    float neededGPA = (target * totalCr - pts) / remCr;
+    if (neededGPA <= 0.0) { cout << "Already secured "; print2(target); cout << " CGPA!\n"; return; }
+    cout << "Average GPA needed in remaining courses: "; print2(neededGPA); cout << "\n";
+
+    int plan[MAXC];
+    if (findPlan(0, n, leftCredit, plan, pts, totalCr, target)) {
+        float projPts = pts;
+        cout << "\nMinimum grades needed:\n";
+        for (int i = 0; i < n; i++) {
+            cout << "  "; printCol(courseCode[leftCourse[i]], 8); printCol(courseName[leftCourse[i]], 19);
+            cout << " -> " << gradeLetters[plan[i]] << "\n";
+            projPts += gradePoints[plan[i]] * leftCredit[i];
+        }
+        cout << "Projected CGPA: "; print2(projPts / totalCr); cout << "\n";
+    } else {
+        cout << "Not possible (max CGPA with all A's is "; print2(maxCGPA); cout << ").\n";
+    }
+    line('-');
+}
+

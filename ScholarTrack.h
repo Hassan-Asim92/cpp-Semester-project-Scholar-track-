@@ -1,4 +1,4 @@
-//#ifndef SCHOLARTRACK_H
+#ifndef SCHOLARTRACK_H
 #define SCHOLARTRACK_H
 
 #include <iostream>
@@ -98,3 +98,13 @@ void showMyCourses(int me);
 void showCGPA(int me);
 void targetPlanner(int me);
 void attendanceCalculator(int me);
+
+void addPortfolio(int me);
+void showPortfolio(int me);
+void studentMenu(int me);
+
+#endif
+
+//end of hassan.cpp function prototypes.
+
+//"The computer was born to solve problems that did not exist before." — Bill Gates

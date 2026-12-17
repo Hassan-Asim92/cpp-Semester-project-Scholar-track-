@@ -88,3 +88,150 @@ bool findPlan(int i, int n, int credits[], int plan[], float points, float total
        // Return false if no grade combination achieves the target.
     return false;
 }
+
+    // ---------- STUDENT PORTAL ----------
+void showMyCourses(int me) {
+    int count = 0;
+    line('-');
+    printCol("Code", 8); printCol("Name", 19); printCol("Cr", 4);
+    printCol("Marks", 7); printCol("Grade", 7); printCol("Rank", 6); cout << "Attendance\n";
+    for (int c = 0; c < totalCourses; c++) {
+        if (enrolled[me][c] == 1) {
+            count++;
+            int pct = attendancePercent(me, c);
+            printCol(courseCode[c], 8); printCol(courseName[c], 19); printCol(to_string(courseCredit[c]), 4);
+            if (grade[me][c] == '-') { printCol("-", 7); printCol("-", 7); printCol("-", 6); }
+            else { printCol(to_string(marks[me][c]), 7); printCol(string(1, grade[me][c]), 7); printCol(to_string(rankOf(me, c)), 6); }
+            cout << attended[me][c] << "/" << lecturesHeld[c] << " (" << pct << "%)";
+            if (pct < attendanceMin) cout << " [LOW]";
+            cout << "\n";
+        }
+    }
+    if (count == 0) cout << "Not enrolled in any courses.\n";
+    line('-');
+}             // Displays the student's enrolled courses with credits, marks, grades, rank, attendance percentage, and low attendance warnings.
+
+
+
+// Displays the student's previous credits, CGPA, total graded credits, and academic risk status.
+void showCGPA(int me) {
+    float pts, cr;
+    getCGPAData(me, pts, cr);
+    line('-');
+    cout << "Previous credits : " << prevCredits[me] << " (Prev CGPA: "; print2(prevCGPA[me]); cout << ")\n";
+    if (cr == 0) cout << "Overall CGPA     : No graded credits yet.\n";
+    else { cout << "Total graded cr  : " << (int)cr << "\nOverall CGPA     : "; print2(pts / cr); cout << "\n"; }
+    cout << "Risk status      : " << riskStatus(me) << "\n";
+    line('-');
+}
+
+
+/*
+This function helps students plan their target CGPA by calculating
+their current academic performance and identifying ungraded courses.
+It calculates the possible CGPA range, asks the student for a target,
+and uses recursion and backtracking to find suitable grades for
+remaining courses. Finally, it displays the suggested grades and
+projected CGPA or informs the student if the target is impossible.
+*/
+void targetPlanner(int me) {
+    float pts, cr;
+    getCGPAData(me, pts, cr);
+    int leftCredit[MAXC], leftCourse[MAXC], n = 0;
+    float remCr = 0;
+    for (int c = 0; c < totalCourses; c++) {
+        if (enrolled[me][c] == 1 && grade[me][c] == '-') {
+            leftCredit[n] = courseCredit[c]; leftCourse[n++] = c; remCr += courseCredit[c];
+        }
+    }
+    if (n == 0) { cout << "No ungraded courses left to plan.\n"; return; }
+
+    float totalCr = cr + remCr, maxCGPA = (pts + 4.0 * remCr) / totalCr, minCGPA = pts / totalCr;
+    line('-');
+    cout << "TARGET CGPA PLANNER\nCurrent CGPA     : ";
+    if (cr > 0) { print2(pts / cr); cout << " (" << (int)cr << " cr)\n"; } else cout << "N/A (0 cr)\n";
+    cout << "Ungraded courses : " << n << " (" << (int)remCr << " credits)\nPossible range   : ";
+    print2(minCGPA); cout << " to "; print2(maxCGPA); cout << "\nTarget CGPA (0 to 4): ";
+    float target = getFloat(0.0, 4.0);
+
+    float neededGPA = (target * totalCr - pts) / remCr;
+    if (neededGPA <= 0.0) { cout << "Already secured "; print2(target); cout << " CGPA!\n"; return; }
+    cout << "Average GPA needed in remaining courses: "; print2(neededGPA); cout << "\n";
+
+    int plan[MAXC];
+    if (findPlan(0, n, leftCredit, plan, pts, totalCr, target)) {
+        float projPts = pts;
+        cout << "\nMinimum grades needed:\n";
+        for (int i = 0; i < n; i++) {
+            cout << "  "; printCol(courseCode[leftCourse[i]], 8); printCol(courseName[leftCourse[i]], 19);
+            cout << " -> " << gradeLetters[plan[i]] << "\n";
+            projPts += gradePoints[plan[i]] * leftCredit[i];
+        }
+        cout << "Projected CGPA: "; print2(projPts / totalCr); cout << "\n";
+    } else {
+        cout << "Not possible (max CGPA with all A's is "; print2(maxCGPA); cout << ").\n";
+    }
+    line('-');
+}
+
+/*
+This function helps students calculate and plan their attendance.
+It displays all enrolled courses with their current attendance and
+allows the student to select a course. It takes the current attendance
+and target percentage, then calculates how many classes the student
+can miss or how many consecutive classes they need to attend to reach
+the target. It also allows the student to enter total semester lectures
+to calculate the maximum number of additional classes they can miss.
+*/
+void attendanceCalculator(int me) {
+    cout << "\nYour courses:\n";
+    int enrolledCount = 0;
+    for (int c = 0; c < totalCourses; c++) {
+        if (enrolled[me][c] == 1) {
+            cout << "  " << courseCode[c] << " (" << courseName[c] << ") - "
+                 << attended[me][c] << "/" << lecturesHeld[c] << " (" << attendancePercent(me, c) << "%)\n";
+            enrolledCount++;
+        }
+    }
+    if (enrolledCount == 0) { cout << "Not enrolled in any courses.\n"; return; }
+
+    cout << "Enter course code: ";
+    int c = findIndex(courseCode, totalCourses, getWord(), 0);
+    if (c == -1 || enrolled[me][c] == 0) { cout << "Not enrolled in this course.\n"; return; }
+
+    int a, h;
+    getAttendance(me, c, &a, &h); // pointers fill a and h
+    cout << "Target % (0 for default " << attendanceMin << "%, or 50-99): ";
+    int target = getNumber(0, 99);
+    if (target == 0) target = attendanceMin;
+    else if (target < 50) target = 50;
+
+    line('-');
+    cout << "ATTENDANCE PLANNER (" << courseCode[c] << ")\nAttended: " << a << "/" << h
+         << " (" << attendancePercent(me, c) << "%) | Target: " << target << "%\n";
+    if (h == 0) { cout << "No lectures held yet.\n"; return; }
+
+    if (a * 100 >= target * h) {
+        int canMiss = 0;
+        while (a * 100 >= target * (h + canMiss + 1)) canMiss++;
+        if (canMiss > 0)
+            cout << "SAFE! You can miss the next " << canMiss
+                 << " class(es) in a row (stays at " << (a * 100 / (h + canMiss)) << "%).\n";
+        else cout << "ON THE BORDER! You cannot miss the next class.\n";
+    } else {
+        int need = 0;
+        while ((a + need) * 100 < target * (h + need)) need++;
+        cout << "BELOW TARGET! Attend the next " << need << " class(es) in a row to reach " << target << "%.\n";
+    }
+
+    cout << "Total semester lectures (or 0 to skip): ";
+    int totalSem = getNumber(0, 200);
+    if (totalSem > 0) {
+        if (totalSem < h) { cout << "Cannot be less than held lectures (" << h << ").\n"; return; }
+        int minNeed = (target * totalSem + 99) / 100, maxAttend = a + (totalSem - h);
+        if (maxAttend < minNeed) cout << "Cannot reach " << target << "% in " << totalSem << " lectures.\n";
+        else cout << "You can miss at most " << (maxAttend - minNeed)
+                  << " more class(es) out of " << (totalSem - h) << " remaining.\n";
+    }
+    line('-');
+}

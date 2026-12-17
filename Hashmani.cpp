@@ -368,7 +368,7 @@ void changeEnroll(int value){
 
          void viewAll(){
             //NOT DECLARED IN SCHOLARTRACK
-           Line('-');// prints horizontle seperator;
+           line('-');// prints horizontle seperator;
             cout<<"STUDENT("<<totalStudents<<")\n";// displays how many students are registered
             //printCol is just a helper function that prints text in fixed width and column
             // number 10 or 9 represents its width
@@ -378,13 +378,13 @@ void changeEnroll(int value){
             cout<<"Status\n";
             //visits every registered student
             for(int s=0;s<totalStudents;s++){
-                float pts cr;
+                float pts,cr;
                 // local variables are created
                 //this function calculate these value for the current student
                 getCGPAData(s,pts,cr);
                 // prints student id and previous credit
                 printCol(studentId[s],10);
-                printCol(to_string(prevCredits[s],)9);
+                printCol(to_string(prevCredits[s]),9);
                 //to_string convert integer prevCredit into string so printcol can dsplay it
                 // if credits are greater than zeri it calculates CGPA
                 if(cr>0){
@@ -424,3 +424,37 @@ void changeEnroll(int value){
                 line('-');
          }
 
+
+         void adminMenu(){
+            int choice;
+            do{
+                clearScreen();
+                line('=');
+                cout<<" ADMIN MENU\n";
+                line('=');
+
+                cout<<"1.Add student    2.Add instructor\n"<<"3.Delete Student    4.Delete Instructor\n"
+                <<"5.Add course    6.Assign instructor\n"<<"7.Enroll student    8.Drop Student\n"
+                <<"9.Set min attendance    10.View all data\n 0.Logout\nChoice: ";
+
+                    choice=getNumber(0,10);
+                    switch(choice){
+                        case 1: addStudent(); break;
+                        case 2: addInstructor(instructorId,totalInstructors,MAXI); break;
+                        case 3: deleteStudent(); break;
+                        case 4: deleteInstructor(); break;
+                        case 5: addCourse(); break;
+                        case 6: assignInstructor(); break;
+                        case 7: changeEnroll(1); break;
+                        case 8: changeEnroll(0); break;
+                        case 9: setAttendance(&attendanceMin); break;
+                        case 10: viewAll(); break;
+
+                                 }
+                                 saveAll();
+                                 if(choice!=0)pauseScreen();
+
+        }
+        while(choice!=0);
+         }
+// THE END OF HASHMANI.CPP :))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))

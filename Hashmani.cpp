@@ -269,6 +269,39 @@ void deletdInstructor(){
 }
 
 
+// This function adds courses
+void addCourse(){
+// checks wether the course list is full
+    if(totalCourses>=MAXC){
+        cout<<"Course list is full \n ";
+        return;
+    }
+    // gets the course code from the admin
+    cout<<"Course code: ";
+    string code = getWord();
+    // checks for the duplicate
+    if(findIndex(courseCode,totalCourses,code,0)!=-1){
+        cout<<"This course already exist.\n";
+        return;
+    }
 
+    // because the totalcourse also tells the index which is empty
+    // because if studenst are 3 so teh index would be (0 1 2) and our data would got to index (3)
+    // totalscourses also is 3 so they both same 
+    courseCode[totalCourses]=code;
+    courseName[totalCourses]=getWord();
+    courseCredit[totalCourses]=getNumber(1,4);
+
+
+    courseTeacher[totalCourses]="none";
+    lecturesHeld[totalCourses]=0;
+// changes student row 
+// clears the cell for new course
+    for(int s=0;s<MAXS;s++){
+        clearCell(s,totalCourses);
+
+        totalCourses++;
+    cout<<"Courses added.\n";    }
+}
 
 

@@ -235,3 +235,23 @@ void attendanceCalculator(int me) {
     }
     line('-');
 }
+
+
+
+// Allows students to add projects, certificates, or skills to their personal portfolio.
+void addPortfolio(int me) {
+    cout << "Write a project / certificate / skill: ";
+    string text;
+    getline(cin, text);
+
+    // Checks if the student entered an empty entry.
+    if (text == "") { cout << "Nothing entered.\n"; return; }
+
+    // Opens the student's portfolio file in append mode.
+    ofstream file("portfolio_" + studentId[me] + ".txt", ios::app);
+
+    // Saves the new entry without removing previous entries.
+    file << "- " << text << "\n";
+
+    cout << "Added to portfolio.\n";
+}

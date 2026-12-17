@@ -80,3 +80,15 @@ void adminMenu();
 // end of hashmani.cpp
 
 
+
+// ---------- HASSAN.CPP (UI Helpers, Student Planners, Recursion & Portfolio) ----------
+
+void clearScreen();
+void pauseScreen();
+void line(char ch);
+void printCol(string text, int width);
+void print2(float val);
+
+int attendancePercent(int s, int c);
+void getAttendance(int s, int c, int *a, int *h);
+bool findPlan(int i, int n, int credits[], int plan[], float points, float totalCredits, float target);

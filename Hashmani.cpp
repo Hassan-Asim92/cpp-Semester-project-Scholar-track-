@@ -368,7 +368,7 @@ void changeEnroll(int value){
 
          void viewAll(){
             //NOT DECLARED IN SCHOLARTRACK
-           Line('-');// prints horizontle seperator;
+           line('-');// prints horizontle seperator;
             cout<<"STUDENT("<<totalStudents<<")\n";// displays how many students are registered
             //printCol is just a helper function that prints text in fixed width and column
             // number 10 or 9 represents its width
@@ -378,13 +378,13 @@ void changeEnroll(int value){
             cout<<"Status\n";
             //visits every registered student
             for(int s=0;s<totalStudents;s++){
-                float pts cr;
+                float pts,cr;
                 // local variables are created
                 //this function calculate these value for the current student
                 getCGPAData(s,pts,cr);
                 // prints student id and previous credit
                 printCol(studentId[s],10);
-                printCol(to_string(prevCredits[s],)9);
+                printCol(to_string(prevCredits[s]),9);
                 //to_string convert integer prevCredit into string so printcol can dsplay it
                 // if credits are greater than zeri it calculates CGPA
                 if(cr>0){

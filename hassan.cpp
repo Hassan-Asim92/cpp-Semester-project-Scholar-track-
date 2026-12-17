@@ -56,3 +56,35 @@ void getAttendance (int s,int c, int *a , int *h)  //pointers
 }
 
 // RECURSION (backtracking): finds minimum grades to reach target CGPA
+
+
+
+// Finds a combination of grades that achieves the target CGPA using recursion.
+bool findPlan(int i, int n, int credits[], int plan[], float points, float totalCredits, float target) {
+    
+    
+    // If all courses have grades, check whether the target CGPA is achieved.
+    if (i == n) return points >= target * totalCredits - 0.001;
+
+     // Calculate the maximum points possible from the remaining courses.
+    float maxExtra = 0;
+    for (int k = i; k < n; k++) maxExtra += 4.0 * credits[k];
+
+        // Stop if even getting A grades cannot achieve the target.
+    if (points + maxExtra < target * totalCredits - 0.001) return false;
+
+
+    // Try grades from highest (4) to lowest (0).
+    for (int g = 4; g >= 0; g--) {
+
+           // Store the selected grade for the current course.
+        plan[i] = g;
+
+                // Move to the next course and add the current course's points.
+        if (findPlan(i + 1, n, credits, plan, points + gradePoints[g] * credits[i], totalCredits, target))
+            return true;  // Stop if a suitable plan is found.
+    }
+
+       // Return false if no grade combination achieves the target.
+    return false;
+}

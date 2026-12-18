@@ -97,6 +97,29 @@ for(int i =1; i<n;i++){
 
 
 
+char getGrade(int mark, float mean, float sd){
+    if (sd < 0.001) {
+        if (mark >= 85) return 'A';
+        else if (mark >= 70) return 'B';
+        else if (mark >= 55) return 'C';
+        else if (mark >= 40) return 'D';
+        else return 'F';
+    }
+for (int i = 0; i < 4; i++)
+    {if (mark >= mean + cutoffs[i] * sd)
+        return gradeLetters[i];}
+return 'F';
+}
+
+
+
+int rankOf(int s , int c){
+int rank =1;
+for(int k=0 ; k < totalStudents ; k++){
+    if (enrolled[k][c] == 1 && marks[k][c] > marks[s][c])
+    rank++;}
+return rank;   
+}
 
 
 

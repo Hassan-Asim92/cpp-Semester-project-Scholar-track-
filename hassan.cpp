@@ -1,7 +1,5 @@
+// Hassan.cpp - UI Formatting, Student Planners, Recursion & Portfolio
 #include "ScholarTrack.h"
-#include <iostream>
-
-using namespace std;
 
 //-----------screen and formatting helpers-------
 

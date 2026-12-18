@@ -1,7 +1,5 @@
+// Hassan.cpp - UI Formatting, Student Planners, Recursion & Portfolio
 #include "ScholarTrack.h"
-#include <iostream>
-
-using namespace std;
 
 //-----------screen and formatting helpers-------
 
@@ -235,3 +233,78 @@ void attendanceCalculator(int me) {
     }
     line('-');
 }
+
+
+
+// Allows students to add projects, certificates, or skills to their personal portfolio.
+void addPortfolio(int me) {
+    cout << "Write a project / certificate / skill: ";
+    string text;
+    getline(cin, text);
+
+    // Checks if the student entered an empty entry.
+    if (text == "") { cout << "Nothing entered.\n"; return; }
+
+    // Opens the student's portfolio file in append mode.
+    ofstream file("portfolio_" + studentId[me] + ".txt", ios::app);
+
+    // Saves the new entry without removing previous entries.
+    file << "- " << text << "\n";
+
+    cout << "Added to portfolio.\n";
+}
+
+
+// Displays the student's portfolio along with their academic performance and courses.
+void showPortfolio(int me) {
+    cout << "\nPORTFOLIO (" << studentId[me] << ")\n";
+
+    // Displays the student's CGPA and enrolled courses.
+    showCGPA(me); showMyCourses(me);
+
+    cout << "Projects / Certificates / Skills:\n";
+
+    // Opens the student's personal portfolio file for reading.
+    ifstream file("portfolio_" + studentId[me] + ".txt");
+
+    string text; int count = 0;
+
+    // Reads and displays all saved portfolio entries.
+    while (getline(file, text)) { cout << text << "\n"; count++; }
+
+    // Displays a message if the portfolio is empty.
+    if (count == 0) cout << "  (none added yet)\n";
+}
+
+
+
+// Displays the student menu and handles all student portal operations.
+void studentMenu(int me) {
+    int choice;
+    do {
+        // Clears the screen and displays the student menu.
+        clearScreen(); line('='); cout << "  STUDENT MENU (" << studentId[me] << ")\n"; line('=');
+        cout << " 1. My courses & attendance\n 2. My CGPA & risk status\n"
+             << " 3. Target CGPA planner\n 4. Attendance calculator (miss/need)\n"
+             << " 5. Add to portfolio\n 6. Show portfolio\n 0. Logout\nChoice: ";
+
+        // Takes the student's menu choice.
+        choice = getNumber(0, 6);
+
+        // Calls the selected student portal function.
+        switch (choice) {
+        case 1: showMyCourses(me); break;
+        case 2: showCGPA(me); break;
+        case 3: targetPlanner(me); break;
+        case 4: attendanceCalculator(me); break;
+        case 5: addPortfolio(me); break;
+        case 6: showPortfolio(me); break;
+        }
+
+        // Pauses the screen after each operation unless the student logs out.
+        if (choice != 0) pauseScreen();
+
+    } while (choice != 0); // Repeats the menu until the student chooses logout.
+}
+
+//END OF HASSAN'S CPP file :)

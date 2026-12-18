@@ -188,6 +188,48 @@ cout << "Lecture #" << lecturesHeld[c] << ":\n";
 
 
 
+void gradeClass(int c) {
+int list[MAXS], n = 0;
+    for(int s = 0; s < totalStudents; s++){
+        if (enrolled[s][c] == 1)
+        {list[n++] = marks[s][c];}
+    }
+    if(n == 0)
+    {cout<<"No students in this course.\n"; 
+    return;}
+
+float mean, sd; 
+int lowMark, highMark;
+getStats(list, n, mean, sd);
+getMinMax(list, n, &lowMark, &highMark);
+
+line('-');
+cout<<"Mean: "; 
+print2(mean);
+cout<<" | SD: ";
+print2(sd);
+cout<<" | Low: "<<lowMark<<" | High: "<<highMark<<"\n";
+printCol("ID", 9);
+printCol("Marks", 7);
+printCol("Grade", 7);
+printCol("Rank", 6);
+printCol("Attend", 9);
+cout<<"Status\n";
+    for(int s = 0; s < totalStudents; s++){
+        if(enrolled[s][c] == 1){
+            grade[s][c] = getGrade(marks[s][c], mean, sd);
+            printCol(studentId[s], 9);
+            printCol(to_string(marks[s][c]), 7);
+            printCol(string(1, grade[s][c]), 7);
+            printCol(to_string(rankOf(s, c)), 6);
+            printCol(to_string(attendancePercent(s, c)) + "%", 9);
+            cout<<riskStatus(s)<<"\n";
+        }
+    }
+    line('-');
+}
+
+
 
 
 
@@ -204,17 +246,19 @@ string id ;
 cout<<" Password : ";
 string pass;
 int i =-1;
-if (role ==2) i =  findIndex(instructorId, totalInstructors, id, 0);
-if (role ==3) i =  findIndex(studentId, totalStudents, id, 0);
+    if(role ==2){
+        i =  findIndex(instructorId, totalInstructors, id, 0);}
+    if(role ==3){
+        i =  findIndex(studentId, totalStudents, id, 0);}
 
-if(pass != PASSWORD) cout<<"Wrong ID or password.\n";
-else if (role == 1 && id == "admin") adminMenu(); // admin menu to be defined by hashmani
-else if (role == 2 && i !=-1) instructorMenu(i);
-else if (role == 3 && i !=-1) instructorMenu(i);
-else cout<<"Wrong ID or password.\n";
+        if(pass != PASSWORD) cout<<"Wrong ID or password.\n";
+        else if (role == 1 && id == "admin") adminMenu();
+        else if (role == 2 && i !=-1) instructorMenu(i);
+        else if (role == 3 && i !=-1) instructorMenu(i);
+        else cout<<"Wrong ID or password.\n";
 
-if (pass != PASSWORD || (role == 1 && id != "admin") || (role > 1 && i == -1)) pauseScreen(); // pauseScreen to be defined later
-
+    if (pass != PASSWORD || (role == 1 && id != "admin") || (role > 1 && i == -1)) 
+    {pauseScreen();}
 }
 
 
@@ -236,5 +280,5 @@ int role;
             if(role != 0){
             login(role);}
     }while(role != 0);
-    saveAll();
+saveAll();
 }

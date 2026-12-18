@@ -152,9 +152,39 @@ int problems = 0;
 
 
 
+// instructor portal
+void enterMarks(int c){
+int count =0;
+    for(int s =0; s < totalStudents; s++){
+        if(enrolled[s][c] == 1){
+            cout<<studentId[s]<<" - marks (0-100): ";
+            marks[s][c] = getNumber(0, 100);
+            count++;
+        }
+    }
+cout<<(count == 0 ? "No students enrolled in this course.\n" : "Marks saved.\n");
+}
 
 
 
+void markAttendance(int c) {
+int count = 0;
+    for(int s = 0; s < totalStudents; s++){
+    if(enrolled[s][c] == 1) 
+    count++;}
+        if(count == 0)
+        {cout<< "No students enrolled in this course.\n"; 
+        return;}
+lecturesHeld[c]++;
+cout << "Lecture #" << lecturesHeld[c] << ":\n";
+    for(int s = 0; s < totalStudents; s++){
+        if(enrolled[s][c] == 1){
+            cout<<studentId[s]<<" - present? (1=yes, 0=no): ";
+            attended[s][c] += getNumber(0, 1);
+        }
+    }
+    cout << "Attendance updated.\n";
+}
 
 
 

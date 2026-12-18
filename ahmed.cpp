@@ -231,6 +231,38 @@ cout<<"Status\n";
 
 
 
+void instructorMenu(int me) {
+int choice;
+    do {
+        clearScreen();
+        line('=');
+        cout<<"  INSTRUCTOR MENU (" << instructorId[me] << ")\n";
+        line('=');
+        cout<<" 1. My courses\n 2. Enter marks\n 3. Mark attendance\n 4. Grade class & report\n 0. Logout\nChoice: ";
+        choice = getNumber(0, 4);
+        if(choice == 1){
+            int found = 0;
+            for(int c = 0; c < totalCourses; c++)
+                if(courseTeacher[c] == instructorId[me]){
+                    cout<<"  "<<courseCode[c]<<" - "<<courseName[c]<<" ("<<lecturesHeld[c]<<" lectures)\n";
+                    found++;
+                }
+            if(found == 0){
+            cout<<"  No courses assigned.\n";}
+        } else if(choice != 0){
+            cout<<"Course code: ";
+            int c = findIndex(courseCode, totalCourses, getWord(), 0);
+            if(c == -1 || courseTeacher[c] != instructorId[me]){
+                cout << "This is not your course.\n";}
+            else if(choice == 2) enterMarks(c);
+            else if(choice == 3) markAttendance(c);
+            else gradeClass(c);
+        }
+saveAll();
+        if(choice != 0){
+        pauseScreen();}
+    }while(choice != 0);
+}
 
 
 

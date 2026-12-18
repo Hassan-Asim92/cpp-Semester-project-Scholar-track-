@@ -240,7 +240,7 @@ void deleteStudent(){
 
 }
 
-void deletdInstructor(){
+void deleteInstructor(){
     // takes instructor id from teh admin
     cout<<"Instructor ID to deleted: ";
     string id= getWord();

@@ -55,7 +55,7 @@ return findIndex(list , count , key , i+1);
 
 
 // grading and analytics engine
-float pointOf(char letter){
+float pointsOf(char letter){
 // pass by value 
 for(int i=0; i<5;i++)
 if(gradeLetters[i] == letter)

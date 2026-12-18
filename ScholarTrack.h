@@ -18,7 +18,7 @@ extern int prevCredits[MAXS] , totalStudents , totalInstructors;
 extern float prevCGPA[MAXS];
 
 
-extern string courseCode[MAXC] , courseName[MAXC] , corseTeacher[MAXC];
+extern string courseCode[MAXC] , courseName[MAXC] , courseTeacher[MAXC];
 extern int courseCredit[MAXC] , lecturesHeld[MAXC] , totalCourses;
 
 
@@ -34,27 +34,26 @@ extern float cutoffs[4];
 
 // Ahmed-Tufail.cpp (input/search ,analytics engine , instructor and login)
 
-int getNumber(int low , int high);
-float getFloat(float low , float high);
-string getWord();
-int findIndex(string list[] , int count , string key , int i);
 
+int getNumber(int low, int high);
+float getFloat(float low, float high);
+string getWord();
+int findIndex(string list[], int count, string key, int i);
 
 float pointsOf(char letter);
-void getStats(int list[] , int n , float &mean , float &sd);
-void getMinMax(int list[] , int n , int *minVal , int *maxVal);
-char getGrade(int mark , float mean , float sd);
-int rankOf(int s , int c);
-void getCGPAData(int s , float &point , float &credits);
+void getStats(int list[], int n, float &mean, float &sd);
+void getMinMax(int list[], int n, int *minVal, int *maxVal);
+char getGrade(int mark, float mean, float sd);
+int rankOf(int s, int c);
+void getCGPAData(int s, float &points, float &credits);
 string riskStatus(int s);
-
 
 void enterMarks(int c);
 void markAttendance(int c);
 void gradeClass(int c);
-void instructorMenu(int c);
-void login(int c);
-void runApp(int c);
+void instructorMenu(int me);
+void login(int role);
+void runApp();
 
 //end of Ahmed-Tufail.cpp headerfile
 

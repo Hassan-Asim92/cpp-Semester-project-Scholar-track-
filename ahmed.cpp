@@ -136,6 +136,19 @@ credits = prevCredits[s];
 
 
 
+string riskStatus(int s) {
+float points, credits;
+getCGPAData(s, points, credits);
+int problems = 0;
+    if (credits > 0 && (points / credits) < 2.0)
+    problems++;
+        for (int c = 0; c < totalCourses; c++)
+            if (enrolled[s][c] == 1 && attendancePercent(s, c) < attendanceMin)
+            {problems++; break;}
+    if(problems == 0) 
+    {return "SAFE";}
+    return problems == 1 ? "WARNING" : "HIGH RISK";
+}
 
 
 

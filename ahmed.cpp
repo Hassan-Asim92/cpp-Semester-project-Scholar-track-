@@ -122,7 +122,17 @@ return rank;
 }
 
 
-
+void getCGPAData(int s , float &points , float &credits){
+// pass by reference
+points = prevCGPA[s] * prevCredits[s];
+credits = prevCredits[s];
+    for(int c=0; c < totalCourses ; c++){
+            if(enrolled[s][c] == 1 && grade[s][c] != '-'){
+                points += pointsOf(grade[s][c]) * courseCredit[c];
+                credits += courseCredit[c];
+        }
+    }
+}
 
 
 

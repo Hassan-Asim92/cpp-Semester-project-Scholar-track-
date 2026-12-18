@@ -8,13 +8,13 @@ string studentId[MAXS], // it stores the id of the students
 instructorId[MAXI]; // stores the id of the instructors
 // stores how many credit hours completed before joining academic record
 // total student and total instructor initially are zero
-int prevCredit[MAXS], totalStudents =0, totalinstructors = 0;
+int prevCredits[MAXS], totalStudents =0, totalInstructors = 0;
 float prevCGPA[MAXS]; //stores student previous CGPA
 
 //Course Information
 string courseCode[MAXC],courseName[MAXC],courseTeacher[MAXC];
 int courseCredit[MAXC];
-int lectureHeld[MAXC];
+int lecturesHeld[MAXC];
 int totalCourses =0;
 //Student Course Matrices
 //stors whether a student is enrolled in a particular course
@@ -55,7 +55,7 @@ void loadUsers(ifstream &file, string id[],int &count, int limit ){
 // It is an central saving manager
 
 //RAM TO MEMORY
-void saveALL(){
+void saveAll(){
     ofstream file("data.txt");
     if(!file) return; // if opening fails stop teh function
     file<<totalStudents<<"\n"; // writes number of students
@@ -67,7 +67,7 @@ void saveALL(){
     //This loops through every exisisting loop 
     for(int c=0;c<totalCourses;c++)
     file<<courseCode[c]<<" "<<courseName[c]<<" "<<courseCredit[c]<<""
-    <<courseTeacher[c]<<" "<<lectureHeld[c]<<"\n";
+    <<courseTeacher[c]<<" "<<lecturesHeld[c]<<"\n";
 
 
     // outer loop selects a student 
@@ -160,7 +160,7 @@ void addStudent(){
 // it is set to zero if he is a new student
     prevCGPA[totalStudents]=0;
 // if not than we ask for the prevous CHPA
-    if(prevCredit[totalStudents]>0){
+    if(prevCredits[totalStudents]>0){
         cout<<"Previous CGPA (0 to 4): ";
         prevCGPA[totalStudents]=getFloat(0.0,4.0);
 
@@ -224,7 +224,7 @@ void deleteStudent(){
 
     // last student takes sthe position 
     studentId[i]=studentId[last];
-    prevCredit[i]=prevCredits[last];
+    prevCredits[i]=prevCredits[last];
     prevCGPA[i]=prevCGPA[last];
 // last student record also takes position 
 

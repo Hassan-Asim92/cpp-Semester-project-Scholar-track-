@@ -216,3 +216,25 @@ else cout<<"Wrong ID or password.\n";
 if (pass != PASSWORD || (role == 1 && id != "admin") || (role > 1 && i == -1)) pauseScreen(); // pauseScreen to be defined later
 
 }
+
+
+
+void runApp(){
+    for(int s = 0; s < MAXS; s++){
+        for(int c = 0; c < MAXC; c++){
+        grade[s][c] = '-';}
+        }
+loadAll();
+int role;
+    do{
+        clearScreen(); 
+        line('='); 
+        cout << "  SCHOLARTRACK - ACADEMIC & ATTENDANCE PLANNER\n"; 
+        line('=');
+        cout << " 1. Admin\n 2. Instructor\n 3. Student\n 0. Exit\nChoice: ";
+        role = getNumber(0, 3);
+            if(role != 0){
+            login(role);}
+    }while(role != 0);
+    saveAll();
+}

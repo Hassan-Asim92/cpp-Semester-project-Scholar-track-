@@ -34,9 +34,9 @@ float cutoffs[4]={1.5,0.5,-0.5,-1.5};// fixed grading boundries used by grading 
 // function doesnt return a value, it writes information into the file, ofstream tells program to write into file
 // ram to file
 void saveUsers(ofstream &file,string id[],int count){
-    file<<count<<"/n";
+    file<<count<<"\n";
     for(int i=0; i<count; i++){
-        file<<id[i]<<"/n";
+        file<<id[i]<<"\n";
     }
 }
 // function 2

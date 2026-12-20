@@ -275,9 +275,9 @@ saveAll();
 void login(int role){
 
 cout<<" ID : ";
-string id ;
+string id = getWord();
 cout<<" Password : ";
-string pass;
+string pass = getWord();
 int i =-1;
     if(role ==2){
         i =  findIndex(instructorId, totalInstructors, id, 0);}
@@ -287,7 +287,7 @@ int i =-1;
         if(pass != PASSWORD) cout<<"Wrong ID or password.\n";
         else if (role == 1 && id == "admin") adminMenu();
         else if (role == 2 && i !=-1) instructorMenu(i);
-        else if (role == 3 && i !=-1) instructorMenu(i);
+        else if (role == 3 && i !=-1) studentMenu(i);
         else cout<<"Wrong ID or password.\n";
 
     if (pass != PASSWORD || (role == 1 && id != "admin") || (role > 1 && i == -1)) 

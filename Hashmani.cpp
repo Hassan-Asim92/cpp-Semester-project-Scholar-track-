@@ -1,4 +1,7 @@
 #include "ScholarTrack.h"
+#include<iostream>
+#include<fstream>
+#include<string>
 
 //GLOBAL VARIABLE DECLARATION
 string studentId[MAXS], // it stores the id of the students
@@ -25,7 +28,7 @@ char grade[MAXS][MAXC];
 // all four location represent the same student taking the sam ecourse but stores different informatiom
 //below details are not entered by the admin or saved in data.txt
 int attendanceMin=80;// minimum required attendance
-char gradeLetter[5]={'A','B','C','D','F'}; //Stores available letter grades
+char gradeLetters[5]={'A','B','C','D','F'}; //Stores available letter grades
 float gradePoints[5]={4.0,3.0,2.0,1.0,0.0};// stores the grade point value corresponding tp gradeLetters
 float cutoffs[4]={1.5,0.5,-0.5,-1.5};// fixed grading boundries used by grading logic
 //GLOBAl DATA COMPLETE
@@ -34,9 +37,9 @@ float cutoffs[4]={1.5,0.5,-0.5,-1.5};// fixed grading boundries used by grading 
 // function doesnt return a value, it writes information into the file, ofstream tells program to write into file
 // ram to file
 void saveUsers(ofstream &file,string id[],int count){
-    file<<count<<"/n";
+    file<<count<<"\n";
     for(int i=0; i<count; i++){
-        file<<id[i]<<"/n";
+        file<<id[i]<<"\n";
     }
 }
 // function 2
@@ -63,7 +66,7 @@ void saveAll(){
     file<<totalCourses<<"\n"; // writes number of courses
     //This loops through every exisisting loop 
     for(int c=0;c<totalCourses;c++)
-    file<<courseCode[c]<<" "<<courseName[c]<<" "<<courseCredit[c]<<""
+    file<<courseCode[c]<<" "<<courseName[c]<<" "<<courseCredit[c]<<" "
     <<courseTeacher[c]<<" "<<lecturesHeld[c]<<"\n";
 
 
@@ -71,10 +74,14 @@ void saveAll(){
     // inner loop visits every course for that student
     for (int s=0; s<totalStudents;s++){
         for(int c=0;c<totalCourses;c++){
-            file<<enrolled[s][c]<<" "<<marks[s][c]<<" "<<attended[s][c]<<" "<<grade[s][c]<<"\n";
+         
+        file<<enrolled[s][c]<<" "<<marks[s][c]<<" "<<attended[s][c]<<" "<<grade[s][c]<<"\n";
+
+        
         }
-        file<<attendanceMin<<"\n";
+   
     }
+    file<<attendanceMin<<"\n";
 }
 // when you close the program the memory from the ram is gone
 //LoadAll function brings all the data form memory into ram
@@ -103,7 +110,7 @@ void loadAll(){
 
     // Same damping thing from above just with different variable
     if(totalCourses>MAXC){
-        totalCourses=MAXI;
+        totalCourses=MAXC;
     }
 // for each course it restores (code, name m credit, teacher an lectures)
     for(int c=0; c<totalCourses;c++)
@@ -127,9 +134,9 @@ void clearCell(int s, int c){
     // resest the dat at a specified matrix position
     //IT ONLY RESETS IT DOES NOT DELETE
     //
-    enrolled[s][c];
-    marks[s][c];
-    attended[s][c];
+    enrolled[s][c] =0;
+    marks[s][c] = 0;
+    attended[s][c]= 0;
     grade[s][c]='-';
 
 }
@@ -240,7 +247,7 @@ void deleteStudent(){
 
 }
 
-void deletdInstructor(){
+void deleteInstructor(){
     // takes instructor id from teh admin
     cout<<"Instructor ID to deleted: ";
     string id= getWord();
@@ -286,7 +293,9 @@ void addCourse(){
     // because if studenst are 3 so teh index would be (0 1 2) and our data would got to index (3)
     // totalscourses also is 3 so they both same 
     courseCode[totalCourses]=code;
+    cout << "Course name (use _ for spaces): ";
     courseName[totalCourses]=getWord();
+    cout << "Credit hours (1 to 4): ";
     courseCredit[totalCourses]=getNumber(1,4);
 
 
@@ -295,10 +304,10 @@ void addCourse(){
 // changes student row 
 // clears the cell for new course
     for(int s=0;s<MAXS;s++){
-        clearCell(s,totalCourses);
+        clearCell(s,totalCourses);}
 
         totalCourses++;
-    cout<<"Courses added.\n";    }
+    cout<<"Courses added.\n";    
 }
 
 
@@ -324,13 +333,13 @@ void assignInstructor(){
 // Function handles both enrolling and dropping
 void changeEnroll(int value){
     // finds the student and the course
-    cout<<"Student ID";
+    cout<<"Student ID: ";
     int s =findIndex(studentId,totalStudents,getWord(),0);
-    cout<<"Course Code";
+    cout<<"Course Code: ";
     int c=findIndex(courseCode,totalCourses,getWord(),0);
 
     //checks wether they exist
-     if (s==1||c==-1){
+     if (s==-1||c==-1){
         cout<<"Student or course not found\n.";
         return;
      }
@@ -352,6 +361,7 @@ void changeEnroll(int value){
      //1--->enrolled
      //0--->dropped
      enrolled[s][c]=value;
+     cout << (value == 1 ? "Student enrolled.\n" : "Student dropped.\n");
 
 
      }
@@ -364,7 +374,6 @@ void changeEnroll(int value){
          }
 
          void viewAll(){
-            //NOT DECLARED IN SCHOLARTRACK
            line('-');// prints horizontle seperator;
             cout<<"STUDENT("<<totalStudents<<")\n";// displays how many students are registered
             //printCol is just a helper function that prints text in fixed width and column
@@ -416,7 +425,7 @@ void changeEnroll(int value){
                     cout<<lecturesHeld[c]<<"\n";
                 }
                 //displays current attendance requirement 
-                cout<<"\nMinimum attendance: "<<attendanceMin<<"%n";
+                cout<<"\nMinimum attendance: "<<attendanceMin<<"%\n";
                 // final seperator
                 line('-');
          }

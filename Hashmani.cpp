@@ -25,7 +25,7 @@ char grade[MAXS][MAXC];
 // all four location represent the same student taking the sam ecourse but stores different informatiom
 //below details are not entered by the admin or saved in data.txt
 int attendanceMin=80;// minimum required attendance
-char gradeLetter[5]={'A','B','C','D','F'}; //Stores available letter grades
+char gradeLetters[5]={'A','B','C','D','F'}; //Stores available letter grades
 float gradePoints[5]={4.0,3.0,2.0,1.0,0.0};// stores the grade point value corresponding tp gradeLetters
 float cutoffs[4]={1.5,0.5,-0.5,-1.5};// fixed grading boundries used by grading logic
 //GLOBAl DATA COMPLETE

@@ -439,9 +439,12 @@ void changeEnroll(int value){
                 cout<<" ADMIN MENU\n";
                 line('=');
 
-                cout<<"1.Add student    2.Add instructor\n"<<"3.Delete Student    4.Delete Instructor\n"
-                <<"5.Add course    6.Assign instructor\n"<<"7.Enroll student    8.Drop Student\n"
-                <<"9.Set min attendance    10.View all data\n 0.Logout\nChoice: ";
+                cout<<"1.Add student           2.Add instructor\n";
+                cout<<"3.Delete Student        4.Delete Instructor\n";
+                cout<<"5.Add course            6.Assign instructor\n";
+                cout<<"7.Enroll student        8.Drop Student\n";
+                cout<<"9.Set min attendance    10.View all data\n";
+                cout<<"0.Logout\nChoice: ";
 
                     choice=getNumber(0,10);
                     switch(choice){
